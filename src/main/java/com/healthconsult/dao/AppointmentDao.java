@@ -31,4 +31,12 @@ public interface AppointmentDao extends GenericDao<Appointment, Integer> {
     Appointment save(Connection c, Appointment appointment) throws AppException;
 
     void updateStatus(int appointmentId, AppointmentStatus status) throws AppException;
+
+    /**
+     * Every appointment, newest first, with BOTH the professional's and the patient's name filled in (admin list).
+     * The default falls back to {@link #findAll()} (patient name missing), so older implementations still compile.
+     */
+    default List<Appointment> findAllDetailed() throws AppException {
+        return findAll();
+    }
 }

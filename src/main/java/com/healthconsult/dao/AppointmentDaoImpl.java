@@ -77,6 +77,30 @@ public class AppointmentDaoImpl implements AppointmentDao {
         return query(sql, ps -> { });
     }
 
+    @Override
+    public List<Appointment> findAllDetailed() throws AppException {
+        String sql = "SELECT " + COLUMNS + ", pro.full_name AS professional_name, pat.full_name AS patient_name "
+                + "FROM appointments a JOIN users pro ON pro.user_id = a.professional_id "
+                + "JOIN users pat ON pat.user_id = a.patient_id "
+                + "ORDER BY a.appointment_date DESC, a.start_time DESC, a.appointment_id DESC";
+        try (Connection c = DBUtil.getConnection(); PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            List<Appointment> rows = new ArrayList<>();
+            while (rs.next()) {
+                Appointment a = new Appointment(rs.getInt("appointment_id"), rs.getInt("patient_id"),
+                        rs.getInt("professional_id"), rs.getDate("appointment_date").toLocalDate(),
+                        rs.getTime("start_time").toLocalTime(), rs.getTime("end_time").toLocalTime(),
+                        AppointmentStatus.valueOf(rs.getString("status")), rs.getString("reason"));
+                a.setProfessionalName(rs.getString("professional_name"));
+                a.setPatientName(rs.getString("patient_name"));
+                rows.add(a);
+            }
+            return rows;
+        } catch (SQLException e) {
+            throw wrap("read the appointments", e);
+        }
+    }
+
     // ---------- transaction parts (use the caller's connection) ----------
 
     @Override
