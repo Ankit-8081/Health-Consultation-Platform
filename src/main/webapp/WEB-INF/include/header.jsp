@@ -28,6 +28,7 @@
                     <span class="user-name"><c:out value="${sessionScope.userName}" /></span>
                     <span class="role-badge"><c:out value="${sessionScope.role}" /></span>
                     <form action="${ctx}/logout" method="post" class="inline-form">
+                        <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
                         <button type="submit" class="btn-logout">Logout</button>
                     </form>
                 </c:when>

@@ -26,6 +26,7 @@
         <h2 id="form-title" class="card-title"><i class="fa-solid fa-file-prescription" aria-hidden="true"></i> Consultation</h2>
         <p class="hint section-gap">Reason for the visit: <c:out value="${appointment.reason}" /></p>
         <form action="${pageContext.request.contextPath}/pro/consultations" method="post">
+            <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
             <input type="hidden" name="appointmentId" value="${appointment.appointmentId}">
             <div class="form-group">
                 <label for="advice">Advice for the patient</label>

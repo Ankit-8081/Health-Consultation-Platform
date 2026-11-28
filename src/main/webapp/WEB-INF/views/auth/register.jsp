@@ -14,6 +14,7 @@
 
     <%-- Field names (agreed with the servlet): name, email, phone, password, confirmPassword --%>
     <form action="${pageContext.request.contextPath}/register" method="post">
+        <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
         <div class="form-group">
             <label for="name">Full name</label>
             <input type="text" id="name" name="name" minlength="2" maxlength="100" required autocomplete="name"

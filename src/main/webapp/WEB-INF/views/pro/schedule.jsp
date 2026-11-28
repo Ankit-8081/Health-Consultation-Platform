@@ -20,6 +20,7 @@
     <section class="card section-gap" aria-labelledby="add-hours-title">
         <h2 id="add-hours-title" class="card-title"><i class="fa-solid fa-clock" aria-hidden="true"></i> Add working hours</h2>
         <form action="${pageContext.request.contextPath}/pro/schedule" method="post" class="form-row">
+            <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
             <div class="form-group">
                 <label for="day">Day</label>
                 <select id="day" name="day" required
@@ -83,6 +84,7 @@
                                     <td><c:out value="${h.endTime}" /></td>
                                     <td>
                                         <form action="${pageContext.request.contextPath}/pro/schedule" method="post" class="inline-form">
+                                            <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
                                             <input type="hidden" name="action" value="delete">
                                             <input type="hidden" name="availabilityId" value="${h.availabilityId}">
                                             <button type="submit" class="btn-danger">Remove</button>

@@ -83,15 +83,31 @@ It's not just a form — it's a **reliable appointment system with rules built i
 - Logs a reminder for appointments starting within the hour  
 - Stops cleanly when the application stops  
 
-### 🛠️ Admin Dashboard
-- Overview of platform activity  
+### 🩺 Consultations (Professional)
+- Write advice, prescription and a follow-up date after a visit  
+- Private notes stay with the professional and are never shown to the patient  
+- View the health records of patients you have an appointment with (every view is logged)  
 
-### 🚧 Coming Soon
-- Medical advice and prescriptions  
-- Health records  
-- Profile management  
-- Messaging between patient and professional  
-- User management, settings and analytics for admins  
+### 💊 Medical Advice (Patient)
+- See the advice, prescription and follow-up from every consultation  
+
+### 🗂️ Health Records (Patient)
+- Add and delete allergies, conditions, medications, lab results and vaccinations  
+
+### 👤 Profile (Patient)
+- Update contact details, date of birth, blood group and emergency contact  
+
+### 🛠️ Admin Console
+- Dashboard with live user and booking counts  
+- Users: search, activate or deactivate accounts, create professionals  
+- Appointments: filter and cancel any booked appointment  
+- Settings: slot length, daily limit, booking window and cancellation cut-off  
+- Analytics: users by role, bookings per day, top professionals and the audit log  
+
+### 🔒 Security
+- Passwords hashed with BCrypt, all SQL uses prepared statements  
+- CSRF token on every form, checked by a filter before any servlet runs  
+- Role checks on the server for every URL, output escaped in every page  
 
 ---
 
@@ -119,6 +135,7 @@ The platform follows a **layered Servlet/JSP architecture**:
 - `PreparedStatement` for every query  
 
 ### 🔹 Filters
+- `CsrfFilter` → CSRF token on every POST  
 - `AuthFilter` → login check  
 - `RoleFilter` → role check by URL prefix (`/admin/`, `/pro/`, `/patient/`)  
 
@@ -275,10 +292,8 @@ Password for all: `Password@123`
 
 ## 📊 Future Improvements
 
-- Medical advice, prescriptions and follow-up dates  
-- Patient health records  
 - Real-time messaging between patient and professional  
-- Admin analytics and system settings  
+- Professional profile page and doctor verification workflow  
 - Printable consultation summary  
 - Email or SMS reminders  
 - Docker setup and automated deployment  

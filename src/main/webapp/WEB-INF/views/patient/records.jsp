@@ -20,6 +20,7 @@
     <section class="card section-gap" aria-labelledby="add-record-title">
         <h2 id="add-record-title" class="card-title"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add a record</h2>
         <form action="${pageContext.request.contextPath}/patient/records" method="post">
+            <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
             <input type="hidden" name="action" value="add">
             <div class="form-grid">
                 <div class="form-group">
@@ -92,6 +93,7 @@
                                     <td><c:out value="${r.description}" /></td>
                                     <td>
                                         <form action="${pageContext.request.contextPath}/patient/records" method="post" class="inline-form">
+                                            <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
                                             <input type="hidden" name="action" value="delete">
                                             <input type="hidden" name="recordId" value="${r.recordId}">
                                             <button type="submit" class="btn-danger">Delete</button>

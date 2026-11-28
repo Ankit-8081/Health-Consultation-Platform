@@ -6,7 +6,11 @@
 
   <display-name>Online Health Consultation Platform</display-name>
 
-  <!-- Filters run in the order of their mappings: login check first, then role check -->
+  <!-- Filters run in the order of their mappings: CSRF token check, login check, then role check -->
+  <filter>
+    <filter-name>CsrfFilter</filter-name>
+    <filter-class>com.healthconsult.filter.CsrfFilter</filter-class>
+  </filter>
   <filter>
     <filter-name>AuthFilter</filter-name>
     <filter-class>com.healthconsult.filter.AuthFilter</filter-class>
@@ -15,6 +19,10 @@
     <filter-name>RoleFilter</filter-name>
     <filter-class>com.healthconsult.filter.RoleFilter</filter-class>
   </filter>
+  <filter-mapping>
+    <filter-name>CsrfFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
   <filter-mapping>
     <filter-name>AuthFilter</filter-name>
     <url-pattern>/*</url-pattern>
