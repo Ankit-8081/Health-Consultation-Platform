@@ -11,7 +11,7 @@
     <section class="page-banner">
         <div>
             <h1>Admin control center</h1>
-            <p>Review professionals and keep an eye on how the platform is being used.</p>
+            <p>Manage users and appointments, tune booking settings and keep an eye on how the platform is being used.</p>
         </div>
         <div class="banner-art" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
     </section>
@@ -21,50 +21,38 @@
     <div class="stat-grid">
         <div class="stat-card">
             <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
-            <div><p class="stat-label">Registered users</p><p class="stat-value">6</p></div>
+            <div><p class="stat-label">Registered users</p><p class="stat-value"><c:out value="${dash.counts['users']}" default="0" /></p></div>
         </div>
         <div class="stat-card">
             <span class="stat-icon stat-icon-success" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span>
-            <div><p class="stat-label">Professionals</p><p class="stat-value">2</p></div>
+            <div><p class="stat-label">Professionals</p><p class="stat-value"><c:out value="${dash.counts['professionals']}" default="0" /></p></div>
         </div>
         <div class="stat-card">
             <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
-            <div><p class="stat-label">Active bookings</p><p class="stat-value">2</p></div>
+            <div><p class="stat-label">Active bookings</p><p class="stat-value"><c:out value="${dash.counts['booked']}" default="0" /></p></div>
         </div>
     </div>
 
     <div class="two-col">
         <section class="card">
             <div class="card-head">
-                <h2 class="card-title"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Pending doctor approvals</h2>
-                <span class="sample-tag">Sample data</span>
+                <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Recent activity</h2>
+                <a href="${pageContext.request.contextPath}/admin/analytics">Open analytics</a>
             </div>
-            <div class="approval">
-                <span class="avatar avatar-lg" aria-hidden="true">MV</span>
-                <div>
-                    <h3>Dr. Manoj Verma</h3>
-                    <p>Neurology, license MED-99201</p>
-                    <div class="approval-actions">
-                        <button type="button" class="btn-success-soft" disabled title="Available in Review 2">Approve</button>
-                        <button type="button" class="btn-danger-soft" disabled title="Available in Review 2">Reject</button>
-                    </div>
-                </div>
-            </div>
-            <div class="approval">
-                <span class="avatar avatar-lg" aria-hidden="true">AR</span>
-                <div>
-                    <h3>Dr. Ananya Roy</h3>
-                    <p>Dermatology, license MED-88312</p>
-                    <div class="approval-actions">
-                        <button type="button" class="btn-success-soft" disabled title="Available in Review 2">Approve</button>
-                        <button type="button" class="btn-danger-soft" disabled title="Available in Review 2">Reject</button>
-                    </div>
-                </div>
-            </div>
+            <c:choose>
+                <c:when test="${empty dash.activity}"><p class="empty-state">No activity recorded yet.</p></c:when>
+                <c:otherwise>
+                    <ul class="note-list">
+                        <c:forEach var="e" items="${dash.activity}">
+                            <li><strong><c:out value="${e.action}" /></strong> by <c:out value="${e.userName}" default="system" /> - <c:out value="${e.createdAtText}" /></li>
+                        </c:forEach>
+                    </ul>
+                </c:otherwise>
+            </c:choose>
         </section>
 
         <section class="card">
-            <h2 class="card-title"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Verification guidelines</h2>
+            <h2 class="card-title"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Admin guidelines</h2>
             <ul class="note-list">
                 <li>Check the medical registration number against the state council registry.</li>
                 <li>Confirm the qualification and years of experience on the profile.</li>

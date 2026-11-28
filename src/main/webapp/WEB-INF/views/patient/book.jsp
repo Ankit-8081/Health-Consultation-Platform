@@ -49,6 +49,7 @@
                 </c:when>
                 <c:otherwise>
                     <form action="${pageContext.request.contextPath}/patient/book" method="post">
+                        <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
                         <input type="hidden" name="professionalId" value="${selectedProfessionalId}">
 
                         <c:forEach var="entry" items="${slots}">

@@ -22,6 +22,7 @@
         <details class="details-toggle"<c:if test="${not empty errors and empty errors.general}"> open</c:if>>
             <summary id="create-title"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> Create professional account</summary>
             <form action="${pageContext.request.contextPath}/admin/users" method="post">
+                <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
                 <input type="hidden" name="action" value="createProfessional">
                 <div class="form-row">
                     <div class="form-group">
@@ -144,6 +145,7 @@
                                     <td>
                                         <c:if test="${u.role != 'ADMIN'}">
                                             <form action="${pageContext.request.contextPath}/admin/users" method="post" class="inline-form">
+                                                <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
                                                 <input type="hidden" name="userId" value="<c:out value='${u.userId}' />">
                                                 <c:choose>
                                                     <c:when test="${u.status == 'ACTIVE'}">

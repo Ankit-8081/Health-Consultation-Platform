@@ -13,6 +13,7 @@
     <jsp:include page="/WEB-INF/include/flash.jsp" />
 
     <form action="${pageContext.request.contextPath}/login" method="post">
+        <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
         <div class="form-group">
             <label for="email">Email address</label>
             <input type="email" id="email" name="email" maxlength="120" required autocomplete="email"

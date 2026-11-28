@@ -73,6 +73,7 @@
                                     <td>
                                         <c:if test="${a.status == 'BOOKED'}">
                                             <form action="${pageContext.request.contextPath}/admin/appointments" method="post" class="inline-form">
+                                                <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
                                                 <input type="hidden" name="appointmentId" value="<c:out value='${a.appointmentId}' />">
                                                 <button type="submit" class="btn-danger">Cancel</button>
                                             </form>

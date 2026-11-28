@@ -20,6 +20,7 @@
     <section class="card" aria-labelledby="profile-title">
         <h2 id="profile-title" class="card-title"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> Personal details</h2>
         <form action="${pageContext.request.contextPath}/patient/profile" method="post">
+            <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
             <div class="form-grid">
                 <div class="form-group">
                     <label for="fullName">Full name</label>

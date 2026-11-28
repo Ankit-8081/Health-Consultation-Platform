@@ -21,6 +21,7 @@
     <section class="card" aria-labelledby="settings-title">
         <h2 id="settings-title" class="card-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Booking rules</h2>
         <form action="${pageContext.request.contextPath}/admin/settings" method="post" class="form-row">
+            <input type="hidden" name="_csrf" value='<c:out value="${sessionScope.csrfToken}" />'>
             <div class="form-group">
                 <label for="slotMinutes">Slot length (minutes)</label>
                 <select id="slotMinutes" name="slotMinutes" required
