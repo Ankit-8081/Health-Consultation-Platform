@@ -24,15 +24,21 @@ public class AuthService {
     private static final String DUMMY_HASH = "$2a$10$rORbczMcuah1F4I8AYRMK.SImuc2t9xovuWZYCT6LPXc7X8w.QeoC";
 
     private final UserDao userDao;
+    private final LoginAttemptTracker attempts;
 
     public AuthService(UserDao userDao) {
+        this(userDao, new LoginAttemptTracker(java.time.Clock.systemDefaultZone()));
+    }
+
+    public AuthService(UserDao userDao, LoginAttemptTracker attempts) {
         this.userDao = userDao;
+        this.attempts = attempts;
     }
 
     /**
      * @return the logged-in user
      * @throws ValidationException blank or badly formed fields
-     * @throws AuthException       wrong email or password, or an inactive account
+     * @throws AuthException       wrong email or password, an inactive account, or too many recent failures
      */
     public User login(String email, String password) throws AppException {
         String cleanEmail = Validator.trim(email).toLowerCase(Locale.ROOT);
@@ -49,16 +55,25 @@ public class AuthService {
             throw new ValidationException(errors);
         }
 
+        int wait = attempts.minutesLocked(cleanEmail);
+        if (wait > 0) {
+            throw new AuthException("Too many failed login attempts. Try again in " + wait
+                    + (wait == 1 ? " minute." : " minutes."));
+        }
+
         Optional<User> found = userDao.findByEmail(cleanEmail);
         if (found.isEmpty()) {
             PasswordUtil.matches(password, DUMMY_HASH);
+            attempts.recordFailure(cleanEmail);
             throw new AuthException(BAD_LOGIN);
         }
         User user = found.get();
         boolean passwordOk = PasswordUtil.matches(password, user.getPasswordHash());
         if (!passwordOk || user.getStatus() != UserStatus.ACTIVE) {
+            attempts.recordFailure(cleanEmail);
             throw new AuthException(BAD_LOGIN);
         }
+        attempts.recordSuccess(cleanEmail);
         return user;
     }
 

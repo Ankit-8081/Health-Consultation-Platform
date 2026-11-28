@@ -90,7 +90,13 @@ public class AdminUsersServlet extends HttpServlet {
         String q = Validator.trim(req.getParameter("q"));
         // after a failed POST the filters are not in the request, so the full list is shown
         try {
-            req.setAttribute("users", service.list(role, q));
+            com.healthconsult.model.Page<com.healthconsult.model.UserSummary> pager = com.healthconsult.model.Page.of(
+                    service.list(role, q), com.healthconsult.model.Page.parse(req.getParameter("page")),
+                    com.healthconsult.model.Page.DEFAULT_SIZE);
+            req.setAttribute("users", pager.getItems());
+            req.setAttribute("pager", pager);
+            req.setAttribute("pagerPath", "/admin/users");
+            req.setAttribute("pagerQuery", query("role", role, "q", q));
         } catch (AppException e) {
             LOG.log(Level.SEVERE, "Could not load users", e);
             errors = Map.of("general", "Could not load the users. Please try again.");
@@ -114,5 +120,18 @@ public class AdminUsersServlet extends HttpServlet {
             values.put(f, Validator.trim(req.getParameter(f)));
         }
         return values;
+    }
+
+    /** Filters as an encoded query string that ends with "&" (or is empty), so the pager can append page=N. */
+    static String query(String... namesAndValues) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i + 1 < namesAndValues.length; i += 2) {
+            if (!namesAndValues[i + 1].isEmpty()) {
+                sb.append(namesAndValues[i]).append('=')
+                        .append(java.net.URLEncoder.encode(namesAndValues[i + 1], java.nio.charset.StandardCharsets.UTF_8))
+                        .append('&');
+            }
+        }
+        return sb.toString();
     }
 }

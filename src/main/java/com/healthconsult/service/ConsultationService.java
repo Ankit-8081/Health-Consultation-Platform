@@ -32,7 +32,11 @@ import java.util.Optional;
  */
 public class ConsultationService {
 
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(ConsultationService.class.getName());
+
     static final String VIEW_RECORDS = "VIEW_RECORDS";
+    static final String ADVICE_SENT = "ADVICE_SENT";
     private static final int ADVICE_MIN = 5;
     private static final int TEXT_MAX = 2000;
 
@@ -87,7 +91,7 @@ public class ConsultationService {
      */
     public Consultation save(int professionalId, int appointmentId, String advice, String prescription,
                              String privateNotes, String followUpDate) throws AppException {
-        openForConsultation(professionalId, appointmentId);
+        Appointment appointment = openForConsultation(professionalId, appointmentId);
 
         Map<String, String> errors = new LinkedHashMap<>();
         String cleanAdvice = Validator.trim(advice);
@@ -121,7 +125,7 @@ public class ConsultationService {
         Consultation consultation = new Consultation(0, appointmentId, cleanAdvice,
                 cleanPrescription.isEmpty() ? null : cleanPrescription,
                 cleanNotes.isEmpty() ? null : cleanNotes, followUp);
-        return transactor.run(c -> {
+        Consultation saved = transactor.run(c -> {
             consultationDao.upsert(c, consultation);
             if (!appointmentDao.updateStatus(c, professionalId, appointmentId, AppointmentStatus.COMPLETED)) {
                 // rolls the consultation back too
@@ -129,6 +133,26 @@ public class ConsultationService {
             }
             return consultation;
         });
+        notifyPatient(professionalId, appointment, saved);
+        return saved;
+    }
+
+    /**
+     * Tells the patient their advice is ready. Like the appointment reminder this only writes a log line (no mail
+     * server in this project), and also adds an ADVICE_SENT row to the activity log. Never fails the save.
+     */
+    private void notifyPatient(int professionalId, Appointment a, Consultation k) {
+        String patient = a.getPatientName() == null || a.getPatientName().isBlank()
+                ? "patient #" + a.getPatientId() : a.getPatientName();
+        LOG.info("Notification: " + patient + ", your doctor has posted advice for your appointment on "
+                + a.getDate() + " (appointment #" + a.getAppointmentId() + ")"
+                + (k.getFollowUpDate() == null ? "" : ". Follow-up on " + k.getFollowUpDate()));
+        try {
+            activityLogDao.log(professionalId, ADVICE_SENT,
+                    "patient " + a.getPatientId() + ", appointment " + a.getAppointmentId());
+        } catch (AppException e) {
+            LOG.log(java.util.logging.Level.WARNING, "Could not write the ADVICE_SENT activity log entry", e);
+        }
     }
 
     /**

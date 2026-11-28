@@ -14,6 +14,10 @@
   --color-success: #16a34a;
   --color-warning: #B26A00;
   --color-danger: #DC3545;
+  /* Darker variants for TEXT on tinted backgrounds (contrast 4.5:1 or better) */
+  --color-success-text: #166534;
+  --color-warning-text: #8A5300;
+  --color-danger-text: #B42318;
   --color-bg: #F8FAFC;
   --color-surface: #FFFFFF;
   --color-text: #0F172A;

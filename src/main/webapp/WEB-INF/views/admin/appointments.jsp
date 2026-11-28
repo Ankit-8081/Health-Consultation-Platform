@@ -84,6 +84,7 @@
                         </tbody>
                     </table>
                 </div>
+                <jsp:include page="/WEB-INF/include/pager.jsp" />
             </c:otherwise>
         </c:choose>
     </section>
