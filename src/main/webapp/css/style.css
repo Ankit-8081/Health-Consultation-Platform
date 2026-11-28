@@ -60,7 +60,7 @@ a:hover { color: var(--color-primary); }
 .inline-form { display: inline; margin: 0; }
 .btn-logout {
     background: var(--color-surface);
-    color: var(--color-danger);
+    color: var(--color-danger-text);
     border: 1px solid var(--color-danger);
     border-radius: 999px;
     font: inherit;
@@ -124,12 +124,12 @@ a:hover { color: var(--color-primary); }
     border-radius: var(--radius);
 }
 .alert-success {
-    color: var(--color-success);
+    color: var(--color-success-text);
     border-color: var(--color-success);
     background: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
 }
 .alert-error {
-    color: var(--color-danger);
+    color: var(--color-danger-text);
     border-color: var(--color-danger);
     background: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface));
 }
@@ -163,7 +163,7 @@ a:hover { color: var(--color-primary); }
     box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 .form-group .input-error { border-color: var(--color-danger); }
-.field-error { display: block; margin-top: var(--spacing-xs); color: var(--color-danger); font-size: 14px; }
+.field-error { display: block; margin-top: var(--spacing-xs); color: var(--color-danger-text); font-size: 14px; }
 .hint { display: block; margin-top: var(--spacing-xs); color: var(--color-muted); font-size: 14px; }
 
 .password-wrap { position: relative; }
@@ -218,7 +218,7 @@ a:hover { color: var(--color-primary); }
 .page-banner h1 { margin: 0 0 var(--spacing-xs); font-size: 28px; font-weight: 800; letter-spacing: -0.5px; color: var(--color-surface); }
 .page-banner p { margin: 0; color: var(--color-hero-text); max-width: 60ch; }
 .page-banner .btn-primary { background: var(--color-accent); color: var(--color-on-accent); font-weight: 800; box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3); }
-.page-banner .btn-primary:hover { background: var(--color-accent-dark); color: var(--color-surface); }
+.page-banner .btn-primary:hover { background: var(--color-hero-highlight); color: var(--color-on-accent); }
 .btn-inline { width: auto; text-decoration: none; display: inline-block; text-align: center; }
 a.btn-primary { color: var(--color-surface); }
 a.btn-primary:hover { color: var(--color-surface); }
@@ -249,8 +249,8 @@ a.btn-primary:hover { color: var(--color-surface); }
     background: var(--color-primary-soft);
     color: var(--color-primary);
 }
-.stat-icon-success { background: color-mix(in srgb, var(--color-success) 12%, var(--color-surface)); color: var(--color-success); }
-.stat-icon-danger { background: color-mix(in srgb, var(--color-danger) 12%, var(--color-surface)); color: var(--color-danger); }
+.stat-icon-success { background: color-mix(in srgb, var(--color-success) 12%, var(--color-surface)); color: var(--color-success-text); }
+.stat-icon-danger { background: color-mix(in srgb, var(--color-danger) 12%, var(--color-surface)); color: var(--color-danger-text); }
 .stat-label { margin: 0; color: var(--color-muted); font-size: 14px; }
 .stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; }
 

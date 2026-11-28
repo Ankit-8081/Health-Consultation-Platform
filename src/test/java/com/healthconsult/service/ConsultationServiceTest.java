@@ -152,4 +152,21 @@ class ConsultationServiceTest {
         assertThrows(AppException.class, () -> service.patientRecords(OTHER_PRO, id));
         assertFalse(!log.entries.isEmpty());
     }
+
+    @Test
+    void savingAdviceWritesAnAdviceSentAuditEntry() throws Exception {
+        service.save(PRO, booked.getAppointmentId(), "Rest and fluids", "", "", "");
+        assertEquals(1, log.entries.stream().filter(e -> e.contains("ADVICE_SENT")).count());
+        assertTrue(log.entries.get(0).startsWith(PRO + "|ADVICE_SENT|patient " + PATIENT));
+    }
+
+    @Test
+    void failedSaveDoesNotNotifyThePatient() throws Exception {
+        try {
+            service.save(PRO, booked.getAppointmentId(), "no", "", "", "");
+        } catch (com.healthconsult.exception.ValidationException expected) {
+            // too short, so nothing was saved
+        }
+        assertTrue(log.entries.isEmpty());
+    }
 }

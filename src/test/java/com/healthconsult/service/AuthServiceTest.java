@@ -39,6 +39,66 @@ class AuthServiceTest {
         return dao.save(new Patient(0, "Priya Sharma", email, PasswordUtil.hash(rawPassword), null, status));
     }
 
+    // ---------- rate limiting ----------
+
+    private AuthService limited(LoginAttemptTrackerTest.MutableClock clock) {
+        return new AuthService(dao, new LoginAttemptTracker(clock));
+    }
+
+    private void failLogins(AuthService svc, String email, int times) {
+        for (int i = 0; i < times; i++) {
+            assertThrows(AuthException.class, () -> svc.login(email, "WrongPass1"));
+        }
+    }
+
+    @Test
+    void fiveWrongPasswordsLockTheAccountEvenForTheRightPassword() throws Exception {
+        saved("priya@health.example", "Password@123", UserStatus.ACTIVE);
+        AuthService svc = limited(new LoginAttemptTrackerTest.MutableClock());
+        failLogins(svc, "priya@health.example", 5);
+        AuthException locked = assertThrows(AuthException.class, () -> svc.login("priya@health.example", "Password@123"));
+        assertTrue(locked.getMessage().startsWith("Too many failed login attempts"));
+        assertTrue(locked.getMessage().contains("5 minutes"));
+    }
+
+    @Test
+    void loginWorksAgainAfterTheLockExpires() throws Exception {
+        saved("priya@health.example", "Password@123", UserStatus.ACTIVE);
+        LoginAttemptTrackerTest.MutableClock clock = new LoginAttemptTrackerTest.MutableClock();
+        AuthService svc = limited(clock);
+        failLogins(svc, "priya@health.example", 5);
+        clock.advanceSeconds(301);
+        assertEquals("priya@health.example", svc.login("priya@health.example", "Password@123").getEmail());
+    }
+
+    @Test
+    void unknownEmailsAreLockedToo() throws Exception {
+        AuthService svc = limited(new LoginAttemptTrackerTest.MutableClock());
+        failLogins(svc, "ghost@health.example", 5);
+        AuthException e = assertThrows(AuthException.class, () -> svc.login("ghost@health.example", "WrongPass1"));
+        assertTrue(e.getMessage().startsWith("Too many failed login attempts"));
+    }
+
+    @Test
+    void aSuccessfulLoginResetsTheCounter() throws Exception {
+        saved("priya@health.example", "Password@123", UserStatus.ACTIVE);
+        AuthService svc = limited(new LoginAttemptTrackerTest.MutableClock());
+        failLogins(svc, "priya@health.example", 4);
+        svc.login("priya@health.example", "Password@123");
+        failLogins(svc, "priya@health.example", 4);
+        assertEquals("priya@health.example", svc.login("priya@health.example", "Password@123").getEmail());
+    }
+
+    @Test
+    void invalidFormInputDoesNotCountAsAFailedAttempt() throws Exception {
+        saved("priya@health.example", "Password@123", UserStatus.ACTIVE);
+        AuthService svc = limited(new LoginAttemptTrackerTest.MutableClock());
+        for (int i = 0; i < 6; i++) {
+            assertThrows(ValidationException.class, () -> svc.login("priya@health.example", ""));
+        }
+        assertEquals("priya@health.example", svc.login("priya@health.example", "Password@123").getEmail());
+    }
+
     // ---------- login ----------
 
     @Test

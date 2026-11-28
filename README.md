@@ -86,6 +86,7 @@ It's not just a form — it's a **reliable appointment system with rules built i
 ### 🩺 Consultations (Professional)
 - Write advice, prescription and a follow-up date after a visit  
 - Private notes stay with the professional and are never shown to the patient  
+- Saving advice writes a patient notification line to the server log (same style as the appointment reminder)  
 - View the health records of patients you have an appointment with (every view is logged)  
 
 ### 💊 Medical Advice (Patient)
@@ -101,12 +102,14 @@ It's not just a form — it's a **reliable appointment system with rules built i
 - Dashboard with live user and booking counts  
 - Users: search, activate or deactivate accounts, create professionals  
 - Appointments: filter and cancel any booked appointment  
+- Long lists are split into pages of 10  
 - Settings: slot length, daily limit, booking window and cancellation cut-off  
 - Analytics: users by role, bookings per day, top professionals and the audit log  
 
 ### 🔒 Security
 - Passwords hashed with BCrypt, all SQL uses prepared statements  
 - CSRF token on every form, checked by a filter before any servlet runs  
+- Login lock-out: 5 wrong passwords block that email for 5 minutes  
 - Role checks on the server for every URL, output escaped in every page  
 
 ---

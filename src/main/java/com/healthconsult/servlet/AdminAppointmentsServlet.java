@@ -41,7 +41,13 @@ public class AdminAppointmentsServlet extends HttpServlet {
         String from = Validator.trim(req.getParameter("from"));
         String to = Validator.trim(req.getParameter("to"));
         try {
-            req.setAttribute("appointments", service.list(status, from, to));
+            com.healthconsult.model.Page<com.healthconsult.model.Appointment> pager = com.healthconsult.model.Page.of(
+                    service.list(status, from, to), com.healthconsult.model.Page.parse(req.getParameter("page")),
+                    com.healthconsult.model.Page.DEFAULT_SIZE);
+            req.setAttribute("appointments", pager.getItems());
+            req.setAttribute("pager", pager);
+            req.setAttribute("pagerPath", "/admin/appointments");
+            req.setAttribute("pagerQuery", AdminUsersServlet.query("status", status, "from", from, "to", to));
         } catch (ValidationException e) {
             req.setAttribute("appointments", List.of());
             req.setAttribute("errors", e.getErrors());

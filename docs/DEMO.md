@@ -18,7 +18,7 @@ Tip: use three browser profiles (or one normal and two private windows) so you c
 ## 2. Professional treats (1.5 min)
 1. Log in as Dr. Asha. Today's queue and counters on the dashboard are live.
 2. Open **Consultations**, choose Priya's appointment, write advice and a prescription, add private notes and a follow-up date. Save.
-3. Open the patient's records from the same page. Mention: allowed only because they share an appointment, and the view is written to the audit log.
+3. Point at the Tomcat log: a `Notification:` line shows the patient was told. Open the patient's records from the same page. Mention: allowed only because they share an appointment, and the view is written to the audit log.
 
 ## 3. Patient reads (1 min)
 1. Back as Priya, open **Medical Advice**: advice, prescription and follow-up are there. The private notes are not.
@@ -30,6 +30,9 @@ Tip: use three browser profiles (or one normal and two private windows) so you c
 2. **Users**: search for "Neha", deactivate her, then try to log in as Neha in a private window (refused). Reactivate her.
 3. Create a new professional (name, email, licence number, temporary password).
 4. **Appointments**: cancel one booking. **Settings**: change the slot length. **Analytics**: show the VIEW_RECORDS counter going up.
+
+## Extra: lock-out (30 seconds)
+In a private window enter a wrong password for `neha@health.example` five times. The sixth try, even with the right password, says to wait 5 minutes.
 
 ## 5. Engineering points (1 min)
 - Layers: filter, servlet, service, DAO, database. Tests run without a database.

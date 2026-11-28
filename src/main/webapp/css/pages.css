@@ -34,13 +34,13 @@
     font-size: 13px;
     font-weight: 600;
 }
-.badge-BOOKED { color: var(--color-warning); border-color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 8%, var(--color-surface)); }
-.badge-COMPLETED { color: var(--color-success); border-color: var(--color-success); background: color-mix(in srgb, var(--color-success) 8%, var(--color-surface)); }
-.badge-CANCELLED { color: var(--color-danger); border-color: var(--color-danger); background: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface)); }
+.badge-BOOKED { color: var(--color-warning-text); border-color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 8%, var(--color-surface)); }
+.badge-COMPLETED { color: var(--color-success-text); border-color: var(--color-success); background: color-mix(in srgb, var(--color-success) 8%, var(--color-surface)); }
+.badge-CANCELLED { color: var(--color-danger-text); border-color: var(--color-danger); background: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface)); }
 
 .btn-danger {
     background: var(--color-surface);
-    color: var(--color-danger);
+    color: var(--color-danger-text);
     border: 1px solid var(--color-danger);
     border-radius: var(--radius);
     padding: var(--spacing-xs) var(--spacing-md);
@@ -108,8 +108,8 @@
     font-size: 13px;
     font-weight: 600;
 }
-.pill-success { color: var(--color-success); background: color-mix(in srgb, var(--color-success) 12%, var(--color-surface)); }
-.pill-warning { color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 12%, var(--color-surface)); }
+.pill-success { color: var(--color-success-text); background: color-mix(in srgb, var(--color-success) 12%, var(--color-surface)); }
+.pill-warning { color: var(--color-warning-text); background: color-mix(in srgb, var(--color-warning) 12%, var(--color-surface)); }
 .btn-outline {
     display: inline-block;
     padding: var(--spacing-xs) var(--spacing-md);
@@ -135,8 +135,8 @@
     font-weight: 600;
     cursor: pointer;
 }
-.btn-success-soft { background: color-mix(in srgb, var(--color-success) 14%, var(--color-surface)); color: var(--color-success); }
-.btn-danger-soft { background: color-mix(in srgb, var(--color-danger) 14%, var(--color-surface)); color: var(--color-danger); }
+.btn-success-soft { background: color-mix(in srgb, var(--color-success) 14%, var(--color-surface)); color: var(--color-success-text); }
+.btn-danger-soft { background: color-mix(in srgb, var(--color-danger) 14%, var(--color-surface)); color: var(--color-danger-text); }
 .btn-success-soft:disabled, .btn-danger-soft:disabled { opacity: 0.5; cursor: not-allowed; }
 .specialist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md); }
 .specialist-card { text-align: center; padding: var(--spacing-lg) var(--spacing-md); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
@@ -204,7 +204,7 @@
 .pill-muted { color: var(--color-nav); background: var(--color-bg); }
 
 /* Admin pages: extra pills, filter bar and the analytics bars. */
-.pill-danger { color: var(--color-danger); background: color-mix(in srgb, var(--color-danger) 12%, var(--color-surface)); }
+.pill-danger { color: var(--color-danger-text); background: color-mix(in srgb, var(--color-danger) 12%, var(--color-surface)); }
 .pill-info { color: var(--color-primary-dark); background: var(--color-primary-soft); }
 .filter-bar { margin-bottom: var(--spacing-md); }
 .filter-bar .form-group { flex: 1 1 180px; }
@@ -212,3 +212,11 @@
 .bar-fill { height: 100%; background: var(--color-primary); border-radius: 999px; }
 .details-toggle > summary { cursor: pointer; font-weight: 700; color: var(--color-primary-dark); }
 .details-toggle[open] > summary { margin-bottom: var(--spacing-md); }
+
+/* Pager under long tables */
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-top: var(--spacing-md); }
+.pager-info { margin: 0; color: var(--color-muted); }
+.pager-links { display: flex; align-items: center; gap: var(--spacing-sm); list-style: none; margin: 0; padding: 0; }
+.pager-links a { padding: var(--spacing-xs) var(--spacing-md); border: 1px solid var(--color-primary); border-radius: var(--radius); font-weight: 600; }
+.pager-links a:hover { background: var(--color-primary-soft); text-decoration: none; }
+.pager-current { color: var(--color-muted); }
