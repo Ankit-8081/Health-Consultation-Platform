@@ -38,8 +38,13 @@ CREATE TABLE professional_profiles (
   qualification     VARCHAR(120) NULL,
   experience_years  TINYINT UNSIGNED NOT NULL DEFAULT 0,
   bio               VARCHAR(500) NULL,
+  verification_status ENUM('PENDING','VERIFIED','REJECTED') NOT NULL DEFAULT 'PENDING',
+  verified_at       DATETIME NULL,
+  verified_by       INT UNSIGNED NULL,
+  rejection_reason  VARCHAR(255) NULL,
   CONSTRAINT uq_prof_license UNIQUE (license_no),
-  CONSTRAINT fk_prof_user FOREIGN KEY (professional_id) REFERENCES users(user_id) ON DELETE CASCADE
+  CONSTRAINT fk_prof_user FOREIGN KEY (professional_id) REFERENCES users(user_id) ON DELETE CASCADE,
+  CONSTRAINT fk_prof_verified_by FOREIGN KEY (verified_by) REFERENCES users(user_id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 -- ---------- weekly working hours ----------
@@ -104,17 +109,18 @@ CREATE TABLE health_records (
   INDEX idx_hr_patient (patient_id, recorded_on)
 ) ENGINE=InnoDB;
 
--- ---------- messages, threaded per appointment ----------
+-- ---------- messages: patient <-> professional chat ----------
 CREATE TABLE messages (
-  message_id      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  appointment_id  INT UNSIGNED NOT NULL,
-  sender_id       INT UNSIGNED NOT NULL,
-  body            VARCHAR(1000) NOT NULL,
-  sent_at         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  is_read         BOOLEAN NOT NULL DEFAULT FALSE,
-  CONSTRAINT fk_msg_appt   FOREIGN KEY (appointment_id) REFERENCES appointments(appointment_id) ON DELETE CASCADE,
-  CONSTRAINT fk_msg_sender FOREIGN KEY (sender_id)      REFERENCES users(user_id),
-  INDEX idx_msg_thread (appointment_id, sent_at)
+  message_id    INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  sender_id     INT UNSIGNED  NOT NULL,
+  recipient_id  INT UNSIGNED  NOT NULL,
+  body          VARCHAR(1000) NOT NULL,
+  sent_at       DATETIME      NOT NULL,
+  read_at       DATETIME      NULL,
+  CONSTRAINT fk_msg_sender    FOREIGN KEY (sender_id)    REFERENCES users(user_id),
+  CONSTRAINT fk_msg_recipient FOREIGN KEY (recipient_id) REFERENCES users(user_id),
+  INDEX idx_msg_recipient_read (recipient_id, read_at),
+  INDEX idx_msg_pair_time (sender_id, recipient_id, sent_at)
 ) ENGINE=InnoDB;
 
 -- ---------- admin-configurable settings ----------

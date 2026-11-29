@@ -67,7 +67,7 @@ public class AdminUsersServlet extends HttpServlet {
                             req.getParameter("phone"), req.getParameter("specialization"), req.getParameter("licenseNo"),
                             req.getParameter("qualification"), req.getParameter("experienceYears"),
                             req.getParameter("password"));
-                    session.setAttribute(SessionKeys.FLASH_SUCCESS, "Professional account created.");
+                    session.setAttribute(SessionKeys.FLASH_SUCCESS, "Professional account created. It must be verified before patients can book.");
                 }
                 default -> session.setAttribute(SessionKeys.FLASH_ERROR, "That request was not valid.");
             }

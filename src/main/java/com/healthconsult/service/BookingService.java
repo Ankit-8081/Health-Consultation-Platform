@@ -40,6 +40,7 @@ import java.util.TreeMap;
  */
 public class BookingService {
 
+    static final String NOT_VERIFIED = "This doctor is not available for booking yet.";
     static final ZoneId APP_ZONE = ZoneId.of("Asia/Kolkata");
 
     private final AppointmentDao appointmentDao;
@@ -78,6 +79,9 @@ public class BookingService {
 
     /** Free slots grouped by date (sorted), from today up to {@code days} days ahead, never beyond the booking window. */
     public Map<LocalDate, List<Slot>> upcomingSlots(int professionalId, int days) throws AppException {
+        if (!professionalDao.isVerified(professionalId)) {
+            return new TreeMap<>();
+        }
         Settings settings = settingsDao.load();
         int span = Math.min(days, settings.getBookingWindowDays());
         LocalDateTime now = LocalDateTime.now(clock);
@@ -110,6 +114,8 @@ public class BookingService {
         }
         if (professionalDao.findActiveById(professionalId).isEmpty()) {
             errors.put("professionalId", "Choose a healthcare professional.");
+        } else if (!professionalDao.isVerified(professionalId)) {
+            errors.put("professionalId", NOT_VERIFIED);
         }
         LocalDate date = null;
         LocalTime start = null;

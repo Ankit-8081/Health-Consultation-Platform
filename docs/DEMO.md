@@ -28,8 +28,11 @@ Tip: use three browser profiles (or one normal and two private windows) so you c
 ## 4. Admin controls (1.5 min)
 1. Log in as the admin. Dashboard shows real totals and recent activity.
 2. **Users**: search for "Neha", deactivate her, then try to log in as Neha in a private window (refused). Reactivate her.
-3. Create a new professional (name, email, licence number, temporary password).
+3. Create a new professional (name, email, licence number, temporary password). They start as **pending**: open **Doctor verification**, approve them (or reject with a reason) and mention that patients cannot book an unverified doctor.
 4. **Appointments**: cancel one booking. **Settings**: change the slot length. **Analytics**: show the VIEW_RECORDS counter going up.
+
+## Extra: messaging (1 min)
+Priya: **Messages** -> start a conversation with Dr. Asha (needs a shared appointment) -> send "Can I reschedule?". Dr. Asha: dashboard shows the unread messages (Arjun already wrote one) -> **Messages** -> reply. Patient refreshes and sees the reply.
 
 ## Extra: lock-out (30 seconds)
 In a private window enter a wrong password for `neha@health.example` five times. The sixth try, even with the right password, says to wait 5 minutes.
