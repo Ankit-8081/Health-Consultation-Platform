@@ -34,4 +34,6 @@ public final class NewProfessional {
     /** Null when not provided. */
     public String getQualification() { return qualification; }
     public int getExperienceYears() { return experienceYears; }
+    /** Every professional created by an admin starts PENDING and must be verified before patients can book. */
+    public VerificationStatus getVerificationStatus() { return VerificationStatus.PENDING; }
 }

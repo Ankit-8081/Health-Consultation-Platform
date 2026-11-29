@@ -116,14 +116,15 @@ public class AdminUserDaoImpl implements AdminUserDao {
             }
             throw wrap("save the user", e);
         }
-        String profileSql = "INSERT INTO professional_profiles (professional_id, specialization, license_no, qualification, experience_years) "
-                + "VALUES (?, ?, ?, ?, ?)";
+        String profileSql = "INSERT INTO professional_profiles (professional_id, specialization, license_no, qualification, experience_years, "
+                + "verification_status) VALUES (?, ?, ?, ?, ?, ?)";
         try (PreparedStatement ps = c.prepareStatement(profileSql)) {
             ps.setInt(1, userId);
             ps.setString(2, p.getSpecialization());
             ps.setString(3, p.getLicenseNo());
             ps.setString(4, p.getQualification());
             ps.setInt(5, p.getExperienceYears());
+            ps.setString(6, p.getVerificationStatus().name());
             ps.executeUpdate();
         } catch (SQLException e) {
             if (e.getErrorCode() == MYSQL_DUPLICATE_ENTRY) {

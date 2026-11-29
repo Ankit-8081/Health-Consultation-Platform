@@ -51,6 +51,9 @@ INSERT INTO health_records (patient_id, record_type, title, description, recorde
  (4, 'VACCINATION','Flu vaccine',      'Annual flu shot.',                               '2025-10-05'),
  (5, 'CONDITION',  'Mild asthma',      'Uses inhaler occasionally.',                     '2023-06-21');
 
-INSERT INTO messages (appointment_id, sender_id, body, is_read) VALUES
- (2, 5, 'Good morning doctor, should I bring my previous reports?', FALSE),
- (2, 2, 'Yes, please bring any recent prescriptions.',              TRUE);
+INSERT INTO messages (sender_id, recipient_id, body, sent_at, read_at) VALUES
+ (5, 2, 'Good morning doctor, should I bring my previous reports?', NOW() - INTERVAL 2 HOUR, NULL),
+ (2, 5, 'Yes, please bring any recent prescriptions.',              NOW() - INTERVAL 1 HOUR, NOW());
+
+-- Seeded doctors are already verified (new professionals start as PENDING).
+UPDATE professional_profiles SET verification_status = 'VERIFIED', verified_at = NOW();

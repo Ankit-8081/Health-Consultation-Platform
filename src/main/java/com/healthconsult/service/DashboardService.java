@@ -8,10 +8,14 @@ import com.healthconsult.dao.ConsultationDao;
 import com.healthconsult.dao.ConsultationDaoImpl;
 import com.healthconsult.dao.HealthRecordDao;
 import com.healthconsult.dao.HealthRecordDaoImpl;
+import com.healthconsult.dao.MessageDao;
+import com.healthconsult.dao.MessageDaoImpl;
 import com.healthconsult.dao.ProAppointmentDao;
 import com.healthconsult.dao.ProAppointmentDaoImpl;
 import com.healthconsult.dao.ProfessionalDao;
 import com.healthconsult.dao.ProfessionalDaoImpl;
+import com.healthconsult.dao.VerificationDao;
+import com.healthconsult.dao.VerificationDaoImpl;
 import com.healthconsult.exception.AppException;
 import com.healthconsult.model.Appointment;
 import com.healthconsult.model.AppointmentStatus;
@@ -38,21 +42,34 @@ public class DashboardService {
     private final HealthRecordDao records;
     private final ProfessionalDao professionals;
     private final AnalyticsDao analytics;
+    private final VerificationDao verification;
+    private final MessageDao messages;
     private final Clock clock;
 
     public DashboardService() {
         this(new AppointmentDaoImpl(), new ProAppointmentDaoImpl(), new ConsultationDaoImpl(),
-                new HealthRecordDaoImpl(), new ProfessionalDaoImpl(), new AnalyticsDaoImpl(), Clock.systemDefaultZone());
+                new HealthRecordDaoImpl(), new ProfessionalDaoImpl(), new AnalyticsDaoImpl(), new VerificationDaoImpl(),
+                new MessageDaoImpl(), Clock.systemDefaultZone());
     }
 
+    /** Without a verification DAO the admin counter "pendingDoctors" is 0. */
     DashboardService(AppointmentDao appointments, ProAppointmentDao proAppointments, ConsultationDao consultations,
                      HealthRecordDao records, ProfessionalDao professionals, AnalyticsDao analytics, Clock clock) {
+        this(appointments, proAppointments, consultations, records, professionals, analytics, null, null, clock);
+    }
+
+    /** {@code verification} and {@code messages} may be null (older tests); their counters are then 0. */
+    DashboardService(AppointmentDao appointments, ProAppointmentDao proAppointments, ConsultationDao consultations,
+                     HealthRecordDao records, ProfessionalDao professionals, AnalyticsDao analytics,
+                     VerificationDao verification, MessageDao messages, Clock clock) {
         this.appointments = appointments;
         this.proAppointments = proAppointments;
         this.consultations = consultations;
         this.records = records;
         this.professionals = professionals;
         this.analytics = analytics;
+        this.verification = verification;
+        this.messages = messages;
         this.clock = clock;
     }
 
@@ -70,6 +87,7 @@ public class DashboardService {
         counts.put("upcoming", upcoming.size());
         counts.put("advice", consultations.findAdviceByPatient(patientId).size());
         counts.put("records", records.findByPatient(patientId).size());
+        counts.put("unreadMessages", unread(patientId));
 
         List<ProfessionalSummary> all = professionals.findAllActive();
         List<ProfessionalSummary> shown = all.subList(0, Math.min(SPECIALISTS_SHOWN, all.size()));
@@ -99,6 +117,7 @@ public class DashboardService {
         counts.put("today", queue.size());
         counts.put("upcoming", upcoming);
         counts.put("completed", completed);
+        counts.put("unreadMessages", unread(professionalId));
         return new DashboardData(counts, queue, List.of(), List.of());
     }
 
@@ -113,7 +132,12 @@ public class DashboardService {
         counts.put("users", totalUsers);
         counts.put("professionals", users.getOrDefault("PROFESSIONAL", 0));
         counts.put("booked", statuses.getOrDefault("BOOKED", 0));
+        counts.put("pendingDoctors", verification == null ? 0 : verification.countPending());
         return new DashboardData(counts, List.of(), List.of(), analytics.latestActivity(LIST_LIMIT));
+    }
+
+    private int unread(int userId) throws AppException {
+        return messages == null ? 0 : messages.countUnread(userId);
     }
 
     private static List<Appointment> limit(List<Appointment> list) {

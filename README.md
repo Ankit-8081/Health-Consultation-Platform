@@ -142,10 +142,15 @@ The platform follows a **layered Servlet/JSP architecture**:
 - `AuthFilter` → login check  
 - `RoleFilter` → role check by URL prefix (`/admin/`, `/pro/`, `/patient/`)  
 
+### 🔹 Messaging and doctor verification
+- **Messaging** (`/patient/messages`, `/pro/messages`): a patient and a professional can chat once they share an appointment; enforced in `MessageService`. Opening a thread marks messages read; dashboards show the unread count.
+- **Doctor verification** (`/admin/verification`): new professionals start `PENDING`, are hidden from booking until an admin approves them, and rejections need a reason. Every decision is audit-logged.
+- Existing database? Run `docs/migration-verification.sql` and `docs/migration-messaging.sql` once (fresh installs get both from `schema.sql`).
+
 ### 🔹 Database (MySQL)
 - Users and role profiles  
 - Availability, appointments, consultations  
-- Health records, messages, settings, activity log  
+- Health records, patient-professional messages, doctor verification status, settings, activity log  
 
 ### 🔹 Authentication
 - BCrypt password hashing  
@@ -295,8 +300,8 @@ Password for all: `Password@123`
 
 ## 📊 Future Improvements
 
-- Real-time messaging between patient and professional  
-- Professional profile page and doctor verification workflow  
+- Live (push) chat updates, attachments and read receipts in messaging  
+- Document upload for doctor verification  
 - Printable consultation summary  
 - Email or SMS reminders  
 - Docker setup and automated deployment  

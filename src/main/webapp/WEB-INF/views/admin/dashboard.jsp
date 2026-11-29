@@ -31,6 +31,10 @@
             <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
             <div><p class="stat-label">Active bookings</p><p class="stat-value"><c:out value="${dash.counts['booked']}" default="0" /></p></div>
         </div>
+        <a class="stat-card stat-link" href="${pageContext.request.contextPath}/admin/verification">
+            <span class="stat-icon stat-icon-warning" aria-hidden="true"><i class="fa-solid fa-user-clock"></i></span>
+            <div><p class="stat-label">Pending verification</p><p class="stat-value"><c:out value="${dash.counts['pendingDoctors']}" default="0" /></p></div>
+        </a>
     </div>
 
     <div class="two-col">

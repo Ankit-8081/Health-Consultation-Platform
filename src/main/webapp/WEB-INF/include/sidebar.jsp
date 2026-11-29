@@ -16,15 +16,18 @@
                     <li><a href="${ctx}/patient/advice"<c:if test="${fn:endsWith(uri, '/patient/advice')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-file-prescription" aria-hidden="true"></i>Medical advice</a></li>
                     <li><a href="${ctx}/patient/records"<c:if test="${fn:endsWith(uri, '/patient/records')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-file-medical" aria-hidden="true"></i>Health records</a></li>
                     <li><a href="${ctx}/patient/profile"<c:if test="${fn:endsWith(uri, '/patient/profile')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-user-gear" aria-hidden="true"></i>Profile</a></li>
+                    <li><a href="${ctx}/patient/messages"<c:if test="${fn:endsWith(uri, '/patient/messages')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-comments" aria-hidden="true"></i>Messages</a></li>
                 </c:when>
                 <c:when test="${sessionScope.role == 'PROFESSIONAL'}">
                     <li><a href="${ctx}/pro/dashboard"<c:if test="${fn:endsWith(uri, '/pro/dashboard')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-house-medical" aria-hidden="true"></i>Dashboard</a></li>
                     <li><a href="${ctx}/pro/schedule"<c:if test="${fn:endsWith(uri, '/pro/schedule')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Schedule</a></li>
                     <li><a href="${ctx}/pro/consultations"<c:if test="${fn:endsWith(uri, '/pro/consultations')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-stethoscope" aria-hidden="true"></i>Consultations</a></li>
+                    <li><a href="${ctx}/pro/messages"<c:if test="${fn:endsWith(uri, '/pro/messages')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-comments" aria-hidden="true"></i>Messages</a></li>
                 </c:when>
                 <c:when test="${sessionScope.role == 'ADMIN'}">
                     <li><a href="${ctx}/admin/dashboard"<c:if test="${fn:endsWith(uri, '/admin/dashboard')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-house-medical" aria-hidden="true"></i>Dashboard</a></li>
                     <li><a href="${ctx}/admin/users"<c:if test="${fn:endsWith(uri, '/admin/users')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-users" aria-hidden="true"></i>Users</a></li>
+                    <li><a href="${ctx}/admin/verification"<c:if test="${fn:endsWith(uri, '/admin/verification')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-user-check" aria-hidden="true"></i>Doctor verification</a></li>
                     <li><a href="${ctx}/admin/appointments"<c:if test="${fn:endsWith(uri, '/admin/appointments')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Appointments</a></li>
                     <li><a href="${ctx}/admin/settings"<c:if test="${fn:endsWith(uri, '/admin/settings')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-gear" aria-hidden="true"></i>Settings</a></li>
                     <li><a href="${ctx}/admin/analytics"<c:if test="${fn:endsWith(uri, '/admin/analytics')}"> class="active" aria-current="page"</c:if>><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Analytics</a></li>

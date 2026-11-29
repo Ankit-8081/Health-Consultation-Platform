@@ -20,6 +20,29 @@
 
     <jsp:include page="/WEB-INF/include/flash.jsp" />
 
+    <c:if test="${not empty verification and verification.status != 'VERIFIED'}">
+        <section class="verify-banner verify-${verification.status == 'REJECTED' ? 'rejected' : 'pending'}" role="status" aria-labelledby="verify-title">
+            <span class="verify-icon" aria-hidden="true"><i class="fa-solid ${verification.status == 'REJECTED' ? 'fa-circle-xmark' : 'fa-hourglass-half'}"></i></span>
+            <div>
+                <h2 id="verify-title" class="verify-title">
+                    <c:choose>
+                        <c:when test="${verification.status == 'REJECTED'}">Verification status: Rejected</c:when>
+                        <c:otherwise>Verification status: Pending</c:otherwise>
+                    </c:choose>
+                </h2>
+                <c:choose>
+                    <c:when test="${verification.status == 'REJECTED'}">
+                        <p>Your account was rejected, so patients cannot book you. Reason: <strong><c:out value="${verification.reason}" default="Not given" /></strong></p>
+                        <p>Please contact an administrator to correct your details.</p>
+                    </c:when>
+                    <c:otherwise>
+                        <p>An administrator is checking your license and qualification. Patients can book you once you are verified.</p>
+                    </c:otherwise>
+                </c:choose>
+            </div>
+        </section>
+    </c:if>
+
     <div class="stat-grid">
         <div class="stat-card">
             <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
@@ -32,6 +55,10 @@
         <div class="stat-card">
             <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
             <div><p class="stat-label">Completed consultations</p><p class="stat-value"><c:out value="${dash.counts['completed']}" default="0" /></p></div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon stat-icon-success" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+            <div><p class="stat-label">Unread messages</p><p class="stat-value"><c:out value="${dash.counts['unreadMessages']}" default="0" /></p></div>
         </div>
     </div>
 

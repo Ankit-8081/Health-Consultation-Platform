@@ -115,4 +115,17 @@ class DashboardServiceTest {
         assertEquals(0, n(d, "professionals"));
         assertEquals(0, n(d, "booked"));
     }
+
+    @Test
+    void dashboardsCountUnreadMessages() throws Exception {
+        Fakes5.FakeMessageDao msgs = new Fakes5.FakeMessageDao();
+        msgs.add(2, 5, "hi", TODAY.atTime(8, 0), null);
+        msgs.add(2, 5, "read", TODAY.atTime(8, 5), TODAY.atTime(9, 0));
+        msgs.add(5, 2, "reply", TODAY.atTime(9, 0), null);
+        DashboardService withMessages = new DashboardService(patientAppts, proAppts, consultations, records,
+                professionals, analytics, null, msgs, Fakes2.clock());
+        assertEquals(1, n(withMessages.forPatient(5), "unreadMessages"));
+        assertEquals(1, n(withMessages.forProfessional(2), "unreadMessages"));
+        assertEquals(0, n(service.forPatient(5), "unreadMessages"));
+    }
 }

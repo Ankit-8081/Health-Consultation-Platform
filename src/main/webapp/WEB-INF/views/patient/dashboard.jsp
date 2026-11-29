@@ -33,6 +33,10 @@
             <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-file-medical"></i></span>
             <div><p class="stat-label">Health records</p><p class="stat-value"><c:out value="${dash.counts['records']}" default="0" /></p></div>
         </div>
+        <div class="stat-card">
+            <span class="stat-icon stat-icon-success" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+            <div><p class="stat-label">Unread messages</p><p class="stat-value"><c:out value="${dash.counts['unreadMessages']}" default="0" /></p></div>
+        </div>
     </div>
 
     <section class="card section-gap">
