@@ -1,197 +1,145 @@
+<div align="center">
+
 # 🩺 Online Health Consultation Platform
 
-![Backend](https://img.shields.io/badge/Backend-Java%20Servlets-blue)
-![Frontend](https://img.shields.io/badge/Frontend-JSP%20%2B%20JSTL-green)
-![Database](https://img.shields.io/badge/Database-MySQL%208-orange)
-![Server](https://img.shields.io/badge/Server-Tomcat%2010.1-lightgrey)
+**Book a doctor, get advice, keep your records and chat securely, all in one place.**
+
+A role-based healthcare consultation system for patients, doctors and administrators.
+
+[![CI](https://github.com/Ankit-8081/Health-Consultation-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Ankit-8081/Health-Consultation-Platform/actions/workflows/ci.yml)
+![Java](https://img.shields.io/badge/Java-17-007670?logo=openjdk&logoColor=white)
+![Tomcat](https://img.shields.io/badge/Tomcat-10.1-004d47)
+![MySQL](https://img.shields.io/badge/MySQL-8-22c55e?logo=mysql&logoColor=white)
+![Tests](https://img.shields.io/badge/unit%20tests-190%2B-22c55e)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-**Online Health Consultation Platform** is not just another booking form — it is a **role-based healthcare consultation system**.  
-From finding a professional to booking a safe, conflict-free slot, it helps patients get care without phone calls or waiting,  
-and gives professionals and administrators the tools to run their day.
+[Features](#-features) · [Architecture](#-architecture) · [Quick start](#-quick-start) · [Demo accounts](#-demo-accounts) · [Screenshots](#-screenshots) · [Team](#-team)
 
-Whether you're a patient looking for a quick appointment or a clinic that wants an organised schedule,  
-the platform acts like a **digital front desk, scheduler, and record keeper — all in one place.**
+<img src="docs/screenshots/landing.png" alt="Landing page" width="860">
 
----
-
-## 🚀 Key Highlights
-
-- ⚡ End-to-end appointment booking for patients, professionals and admins  
-- 🔒 Role-based access enforced on the server for every page  
-- 🧾 Transaction-safe booking: no two people can hold the same slot  
-- ⏰ Background reminder thread for upcoming appointments  
-- 🛡️ BCrypt password hashing, prepared statements, escaped output  
+</div>
 
 ---
 
-## 📌 What Problem Does It Solve?
+## 💡 Why this project
 
-Most patients don't know:
+Booking a consultation by phone means guessing who is free, hoping the slot is really yours and having no record afterwards. This platform turns that into one safe, self-service flow, and covers the **whole consultation loop**:
 
-- Which professionals are available and when  
-- Whether the slot they want is really free  
-- How to cancel without calling the clinic  
-- What happens next after booking  
+> Register → find a **verified** doctor → book a free slot → get reminded → consult → read advice → **message your doctor** → keep your health records
 
-The platform bridges this gap by turning a phone-call process into **a clear, instant, self-service booking flow**.
+It is a layered Servlet/JSP application with the rules built in: no double booking, strict role checks, private doctor notes and an audit trail.
 
 ---
 
-## 💡 Why Online Health Consultation Platform?
+## ✨ Features
 
-Most appointment tools either show a calendar *or* store records — but rarely protect against double-booking and enforce who can see what.
+### 🧑‍💼 Patient
+| | |
+|---|---|
+| 📅 **Book consultation** | Pick a verified doctor, a date and a free slot. Booking is one transaction with row locking. |
+| 📋 **My appointments** | Upcoming and past visits. Cancel before the cut-off and the slot opens again. |
+| 💊 **Medical advice** | Advice, prescription and follow-up date from every consultation. Private notes are never shown. |
+| 🗂️ **Health records** | Allergies, conditions, medications, lab results and vaccinations. |
+| 💬 **Messages** | Secure chat with any doctor you have an appointment with. Unread count on the dashboard. |
+| 👤 **Profile** | Contact details, date of birth, blood group, emergency contact. |
 
-This platform covers the **whole consultation loop**:
+### 🧑‍⚕️ Doctor
+| | |
+|---|---|
+| 🗓️ **Schedule** | Weekly working hours. Overlapping or invalid hours are rejected. |
+| 🩺 **Consultations** | Write advice, prescription, follow-up and **private notes**. The patient is notified. |
+| 🗂️ **Patient records** | View records of your own patients only. Every view is logged. |
+| 💬 **Messages** | Reply to patients, with an unread counter. |
+| ✅ **Verification status** | A banner shows whether you are pending, verified or rejected (with the reason). |
 
-- 👤 Register and log in securely (Authentication)  
-- 📅 Choose a professional, date and free slot (Booking)  
-- 🧑‍⚕️ Manage working hours (Professional Schedule)  
-- ⏰ Get reminded before the visit (Reminder Thread)  
-- 🛠️ Oversee the platform (Admin Dashboard)  
+### 🛠️ Admin
+| | |
+|---|---|
+| 📊 **Dashboard** | Live user and booking counts, recent activity, pending verifications. |
+| 👥 **Users** | Search, activate or deactivate, create professional accounts. |
+| ✅ **Doctor verification** | New doctors start *pending* and cannot be booked until approved. Rejection needs a reason. |
+| 📅 **Appointments** | Filter by status and date, cancel any booking. |
+| ⚙️ **Settings** | Slot length, daily limit, booking window, cancellation cut-off. |
+| 📈 **Analytics** | Users by role, bookings per day, top doctors and the audit log. |
 
-It's not just a form — it's a **reliable appointment system with rules built in**.
+Long lists are split into pages of 10 and filters stay on every page.
 
----
+### 🛡️ Security
+- **BCrypt** password hashing and `PreparedStatement` for every query
+- **CSRF token** on every form, checked by a filter before any servlet runs
+- **Login lock-out**: 5 wrong passwords block that email for 5 minutes
+- **Role checks on the server** for every URL, output escaped on every page
+- **Audit log** for record views, advice, verification and admin actions
+- Messaging is limited to a patient and a doctor who share an appointment, enforced in the service layer
 
-## ✨ Core Features
-
-### 👤 Authentication & Access
-- Patient registration and login  
-- Session renewed at login, 30-minute timeout  
-- Role-based access: Patient, Professional, Admin  
-- Friendly 403, 404 and 500 pages  
-
-### 📅 Appointment Booking
-- Choose professional, date and a free slot  
-- Reason for visit is required and validated  
-- Booking is one database transaction with row locking  
-- Unique key on live slots as a final safety net  
-
-### 📋 My Appointments
-- Upcoming and past appointments  
-- Cancel before the cut-off time  
-- Cancelled slots become available again  
-
-### 🧑‍⚕️ Professional Schedule
-- Set weekly working hours  
-- Overlapping or invalid hours are rejected  
-- Dashboard for the day's consultations  
-
-### ⏰ Reminder Thread
-- Runs in the background every minute  
-- Logs a reminder for appointments starting within the hour  
-- Stops cleanly when the application stops  
-
-### 🩺 Consultations (Professional)
-- Write advice, prescription and a follow-up date after a visit  
-- Private notes stay with the professional and are never shown to the patient  
-- Saving advice writes a patient notification line to the server log (same style as the appointment reminder)  
-- View the health records of patients you have an appointment with (every view is logged)  
-
-### 💊 Medical Advice (Patient)
-- See the advice, prescription and follow-up from every consultation  
-
-### 🗂️ Health Records (Patient)
-- Add and delete allergies, conditions, medications, lab results and vaccinations  
-
-### 👤 Profile (Patient)
-- Update contact details, date of birth, blood group and emergency contact  
-
-### 🛠️ Admin Console
-- Dashboard with live user and booking counts  
-- Users: search, activate or deactivate accounts, create professionals  
-- Appointments: filter and cancel any booked appointment  
-- Long lists are split into pages of 10  
-- Settings: slot length, daily limit, booking window and cancellation cut-off  
-- Analytics: users by role, bookings per day, top professionals and the audit log  
-
-### 🔒 Security
-- Passwords hashed with BCrypt, all SQL uses prepared statements  
-- CSRF token on every form, checked by a filter before any servlet runs  
-- Login lock-out: 5 wrong passwords block that email for 5 minutes  
-- Role checks on the server for every URL, output escaped in every page  
+### ⏰ Background reminders
+A background thread checks every minute and logs a reminder for appointments starting within the hour. It stops cleanly when the application stops.
 
 ---
 
-## 🧠 System Architecture
+## 🧠 Architecture
 
-The platform follows a **layered Servlet/JSP architecture**:
+```mermaid
+flowchart LR
+    B["Browser"] --> F["Filters: CSRF, Auth, Role"]
+    F --> S["Servlets: validate and redirect"]
+    S --> V["Services: business rules"]
+    V --> D["DAOs: JDBC and PreparedStatement"]
+    D --> M[("MySQL 8")]
+    S --> J["JSP and JSTL views"]
+    style B fill:#E6F4F1,stroke:#007670,color:#004d47
+    style F fill:#007670,stroke:#004d47,color:#ffffff
+    style S fill:#007670,stroke:#004d47,color:#ffffff
+    style V fill:#004d47,stroke:#002d2a,color:#ffffff
+    style D fill:#004d47,stroke:#002d2a,color:#ffffff
+    style M fill:#22c55e,stroke:#166534,color:#042f2e
+    style J fill:#E6F4F1,stroke:#007670,color:#004d47
+```
 
-### 🔹 Frontend (JSP + JSTL)
-- Pages live in `WEB-INF/views`, reachable only through a servlet  
-- Shared header, sidebar and footer  
-- Post-Redirect-Get with one-time flash messages  
+| Layer | Responsibility |
+|---|---|
+| **Filters** | `CsrfFilter` → `AuthFilter` → `RoleFilter` (by URL prefix `/admin/`, `/pro/`, `/patient/`) |
+| **Servlets** | Read the request, validate input, call a service, redirect (Post-Redirect-Get with flash messages). No SQL. |
+| **Services** | Booking and slot rules, verification, messaging permissions, transactions, login lock-out |
+| **DAOs** | All SQL in one place |
+| **Views** | JSP in `WEB-INF/views`, only reachable through a servlet. Shared header, sidebar and footer. |
 
-### 🔹 Controllers (Servlets)
-- Read the request and validate input  
-- Call a service, then redirect  
-- Never contain SQL  
-
-### 🔹 Business Layer (Services)
-- Booking rules and slot calculation  
-- Transactions through `DBUtil.inTransaction`  
-- Reminder logic  
-
-### 🔹 Data Layer (DAO + JDBC)
-- All SQL in one place  
-- `PreparedStatement` for every query  
-
-### 🔹 Filters
-- `CsrfFilter` → CSRF token on every POST  
-- `AuthFilter` → login check  
-- `RoleFilter` → role check by URL prefix (`/admin/`, `/pro/`, `/patient/`)  
-
-### 🔹 Messaging and doctor verification
-- **Messaging** (`/patient/messages`, `/pro/messages`): a patient and a professional can chat once they share an appointment; enforced in `MessageService`. Opening a thread marks messages read; dashboards show the unread count.
-- **Doctor verification** (`/admin/verification`): new professionals start `PENDING`, are hidden from booking until an admin approves them, and rejections need a reason. Every decision is audit-logged.
-- Existing database? Run `docs/migration-verification.sql` and `docs/migration-messaging.sql` once (fresh installs get both from `schema.sql`).
-
-### 🔹 Database (MySQL)
-- Users and role profiles  
-- Availability, appointments, consultations  
-- Health records, patient-professional messages, doctor verification status, settings, activity log  
-
-### 🔹 Authentication
-- BCrypt password hashing  
-- Server-side session  
-
-**Flow:**  
-Browser → Filters → Servlet → Service → DAO → MySQL → JSP view
+More diagrams (ER, use cases, flows) are in [`docs/diagrams`](docs/diagrams).
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Tech stack
 
-- **Language:** Java 17  
-- **Web:** Jakarta Servlet 6, JSP, JSTL  
-- **Database:** MySQL 8, JDBC  
-- **Server:** Apache Tomcat 10.1  
-- **Build:** Maven  
-- **Auth:** BCrypt (jBCrypt)  
-- **Testing:** JUnit 5, Mockito  
-- **CI:** GitHub Actions  
+| | |
+|---|---|
+| Language | Java 17 |
+| Web | Jakarta Servlet 6, JSP, JSTL |
+| Database | MySQL 8, JDBC |
+| Server | Apache Tomcat 10.1 |
+| Build | Maven |
+| Auth | BCrypt (jBCrypt) |
+| Testing | JUnit 5, Mockito |
+| CI | GitHub Actions (`mvn -B verify` on every pull request) |
 
 ---
 
-## ⚙️ Installation
+## 🚀 Quick start
 
-You need JDK 17, Maven 3.9+, MySQL 8, Tomcat 10.1 (not 9) and Git.
+You need **JDK 17**, **Maven 3.9+**, **MySQL 8**, **Tomcat 10.1** (not 9) and Git.
 
-### 1. Clone the Repository
+**1. Clone**
 ```bash
 git clone https://github.com/Ankit-8081/Health-Consultation-Platform.git
 cd Health-Consultation-Platform
 ```
 
-### 2. Database Setup
+**2. Create the database**
 ```bash
 mysql -u root -p < docs/schema.sql
 mysql -u root -p healthdb < docs/seed.sql
 ```
 
-### 3. Environment Variables
-Copy the example file and fill in your MySQL login:
+**3. Configure the connection**
 ```bash
 cp src/main/resources/db.properties.example src/main/resources/db.properties
 ```
@@ -202,128 +150,112 @@ db.password=your_password
 ```
 This file is git-ignored, so your password stays on your machine.
 
-### 4. Build and Test
+**4. Build and test** (the tests need no database)
 ```bash
 mvn clean package
 ```
-This runs the tests (no database needed) and creates `target/health-consult.war`.
 
-### 5. Run on Tomcat
-Copy `target/health-consult.war` into Tomcat's `webapps/` folder, start Tomcat, and open:
-
+**5. Run**
+Copy `target/health-consult.war` into Tomcat's `webapps/`, start Tomcat and open
 **http://localhost:8080/health-consult/**
+
+<details>
+<summary><b>Upgrading an existing database?</b></summary>
+
+If you created the database before messaging and doctor verification existed, run these once instead of recreating it:
+
+```bash
+mysql -u root -p < docs/migration-verification.sql
+mysql -u root -p < docs/migration-messaging.sql
+```
+
+The messaging migration replaces the old appointment-based `messages` table (it only held demo rows).
+</details>
 
 ---
 
-## 🚀 Usage
+## 🔑 Demo accounts
 
-- Open the site and choose Login / Register  
-- Register as a patient (or use a demo account)  
-- Open Book consultation and choose a professional, date and slot  
-- Check My appointments, and cancel if needed  
-- Log in as a professional and set your hours under Schedule  
-
-### Demo accounts
-Password for all: `Password@123`
+Password for every account: `Password@123`
 
 | Role | Email |
 |---|---|
-| Patient | `priya@health.example` |
-| Professional | `asha@health.example` |
+| Patient | `priya@health.example` (also `arjun@`, `neha@`) |
+| Doctor | `asha@health.example` (also `rohan@`) |
 | Admin | `admin@health.example` |
 
----
+A 6-minute walkthrough with exact clicks is in [`docs/DEMO.md`](docs/DEMO.md).
 
-## 📸 Demo / Screenshots
-
-### 🏠 Landing Page
-![Landing](docs/screenshots/landing.png)
-
-### 🔐 Login
-![Login](docs/screenshots/login.png)
-
-### 📊 Patient Dashboard
-![Patient Dashboard](docs/screenshots/patient-dashboard.png)
-
-### 📅 Book Consultation
-![Booking](docs/screenshots/bookconsultation.png)
-
-### 📋 My Appointments
-![Appointments](docs/screenshots/appointments.png)
-
-### 🧑‍⚕️ Professional Dashboard
-![Professional Dashboard](docs/screenshots/pro-dashboard.png)
-
-### 🗓️ Professional Schedule
-![Schedule](docs/screenshots/schedule.png)
+**Try this:** create a doctor as admin, see that patients cannot book them, approve them, then book as a patient and exchange a message.
 
 ---
 
-## 📁 Project Structure
+## 📸 Screenshots
 
-```bash
-/Health-Consultation-Platform
-│
-├── docs/
-│   ├── diagrams/
-│   ├── SRS.md
-│   ├── UI_Handoff_Spec.md
-│   ├── schema.sql
-│   └── seed.sql
-│
-├── src/
-│   ├── main/
-│   │   ├── java/com/healthconsult/
-│   │   │   ├── dao/
-│   │   │   ├── exception/
-│   │   │   ├── filter/
-│   │   │   ├── model/
-│   │   │   ├── service/
-│   │   │   ├── servlet/
-│   │   │   ├── thread/
-│   │   │   └── util/
-│   │   ├── resources/
-│   │   └── webapp/
-│   │       ├── WEB-INF/
-│   │       ├── css/
-│   │       └── js/
-│   └── test/java/
-│
+| Patient dashboard | Book consultation |
+|---|---|
+| <img src="docs/screenshots/patient-dashboard.png" alt="Patient dashboard"> | <img src="docs/screenshots/bookconsultation.png" alt="Book consultation"> |
+
+| My appointments | Doctor dashboard |
+|---|---|
+| <img src="docs/screenshots/appointments.png" alt="My appointments"> | <img src="docs/screenshots/pro-dashboard.png" alt="Doctor dashboard"> |
+
+| Doctor schedule | Login |
+|---|---|
+| <img src="docs/screenshots/schedule.png" alt="Doctor schedule"> | <img src="docs/screenshots/login.png" alt="Login"> |
+
+---
+
+## 🧪 Testing
+
+- **190+ unit tests** covering services, utilities and security rules, run without a database through in-memory fakes
+- GitHub Actions builds and tests every pull request, and nothing is merged without a green check and one approval
+- Run locally: `mvn clean test`
+
+---
+
+## 📁 Project structure
+
+```text
+Health-Consultation-Platform
+├── docs/                      SRS, UI spec, diagrams, screenshots, schema, seed, migrations, DEMO.md
+├── src/main/java/com/healthconsult/
+│   ├── dao/  filter/  model/  service/  servlet/  thread/  util/  exception/
+├── src/main/resources/        db.properties.example
+├── src/main/webapp/
+│   ├── WEB-INF/views/         admin · patient · pro · common
+│   ├── WEB-INF/include/       header, sidebar, footer, flash, pager
+│   └── css/  js/
+├── src/test/java/             unit tests
 ├── .github/workflows/ci.yml
-├── .gitignore
-├── LICENSE
-├── pom.xml
-└── README.md
+└── pom.xml
 ```
 
 ---
 
-## 📊 Future Improvements
+## 🗺️ Roadmap
 
-- Live (push) chat updates, attachments and read receipts in messaging  
-- Document upload for doctor verification  
-- Printable consultation summary  
-- Email or SMS reminders  
-- Docker setup and automated deployment  
+- [ ] Live push updates and attachments in messaging
+- [ ] Document upload for doctor verification
+- [ ] Printable consultation summary
+- [ ] Email and SMS reminders
+- [ ] Docker setup and hosted deployment
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome. Fork the repository and open a pull request. Run `mvn clean package` before you submit.
-
----
+Fork the repository, create a branch, run `mvn clean package` and open a pull request. Nobody pushes straight to `main`.
 
 ## 📄 License
 
-Licensed under the [MIT License](./LICENSE)..  
-You are free to use, modify, and distribute this software with proper attribution.
+Released under the [MIT License](./LICENSE).
 
----
+## 👥 Team
 
-## 👤 Team
-
-- **Ankit Raj** – Backend,Architecture and Integration  
-- **Aditya** – Authentication and Booking  
-- **Jannat** – Frontend Development, UI/UX  
-- **Monal** – DevOps, Testing and CI  
+| | |
+|---|---|
+| **Ankit Raj** | Team lead: backend, architecture and integration |
+| **Aditya** | Authentication and booking |
+| **Jannat** | Frontend, UI/UX |
+| **Monal** | DevOps, testing and CI |
