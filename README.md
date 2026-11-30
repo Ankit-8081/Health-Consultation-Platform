@@ -255,7 +255,7 @@ Released under the [MIT License](./LICENSE).
 
 | | |
 |---|---|
-| **Ankit Raj** | Team lead: backend, architecture and integration |
+| **Ankit Raj** | backend, architecture and integration |
 | **Aditya** | Authentication and booking |
 | **Jannat** | Frontend, UI/UX |
 | **Monal** | DevOps, testing and CI |
